@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Agent Contracts</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Decomposition Contract for AI agents, versions 1 to 4">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/themes/vue.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <style>
+    .markdown-section { max-width: 920px; }
+    .markdown-section .mermaid { text-align: center; margin: 1.5em 0; overflow-x: auto; }
+    .markdown-section .katex-display { overflow-x: auto; overflow-y: hidden; padding: .4em 0; }
+    .markdown-section table { display: block; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <div id="app">Loading…</div>
+  <script>
+    function escapeHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    window.$docsify = {
+      name: 'Agent Contracts',
+      repo: '',
+      relativePath: true,
+      loadSidebar: true,
+      alias: { '/.*/_sidebar.md': '/_sidebar.md' },
+      subMaxLevel: 2,
+      maxLevel: 3,
+      auto2top: true,
+      noEmoji: true,
+      search: { placeholder: 'Search, e.g. DC-67', noData: 'No match', depth: 3, maxAge: 3600000 },
+      markdown: {
+        renderer: {
+          code: function (code, lang) {
+            var src = code.replace(/@DOCSIFY_QM@/g, '`');
+            if (lang === 'mermaid') {
+              return '<div class="mermaid">' + escapeHtml(src) + '</div>';
+            }
+            if (lang === 'math') {
+              try {
+                return katex.renderToString(src, { displayMode: true, throwOnError: false });
+              } catch (e) {
+                return '<pre><code>' + escapeHtml(src) + '</code></pre>';
+              }
+            }
+            return this.origin.code.apply(this, arguments);
+          }
+        }
+      },
+      plugins: [
+        function (hook) {
+          hook.doneEach(function () {
+            if (window.mermaid) {
+              window.mermaid.run({ querySelector: '.markdown-section .mermaid' });
+            }
+          });
+        }
+      ]
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' });</script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/docsify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/plugins/search.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js"></script>
+</body>
+</html>
