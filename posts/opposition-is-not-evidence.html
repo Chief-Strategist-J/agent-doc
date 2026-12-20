@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Being opposed does not make you right, or wrong · Agent Contracts</title>
+<meta name="description" content="History has real cases of correct ideas that were resisted, and just as many wrong ideas that were resisted for good reason. The lesson for agents is how to tell them apart.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Being opposed does not make you right, or wrong">
+<meta property="og:description" content="History has real cases of correct ideas that were resisted, and just as many wrong ideas that were resisted for good reason. The lesson for agents is how to tell them apart.">
+<meta property="og:url" content="https://chief-strategist-j.github.io/agent-doc/posts/opposition-is-not-evidence.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body>
+<main>
+<p class="kicker">Version 4 · Dissent</p>
+<h1>Being opposed does not make you right, or wrong</h1>
+<p class="lede">History has real cases of correct ideas that were resisted, and just as many wrong ideas that were resisted for good reason. The lesson for agents is how to tell them apart.</p>
+<table><thead><tr><th>Case</th><th>What happened</th><th>The lesson</th></tr></thead><tbody>
+<tr><td>Semmelweis, 1847</td><td>Handwashing cut deaths sharply, but his theory had no mechanism yet and was rejected</td><td>The cheap act was thrown out with the theory. Judge the act on its own costs.</td></tr>
+<tr><td>Wegener, from 1912</td><td>Continents move, but his proposed driving force was wrong</td><td>Critics were right about the mechanism and wrong about the phenomenon. Give each its own verdict.</td></tr>
+<tr><td>Marshall and Warren, 1980s</td><td>A bacterium causes most ulcers</td><td>They won by meeting the field&#x27;s own standards, not by claiming persecution.</td></tr>
+<tr><td>Shechtman, 1982</td><td>Quasicrystals, opposed for years by Linus Pauling</td><td>One eminent voice is an override, not evidence.</td></tr>
+<tr><td>N-rays, cold fusion</td><td>Seen or claimed by many, then failed replication</td><td>Resisted ideas are usually wrong. That is why they need strong tests.</td></tr>
+</tbody></table>
+<p>Opposition is not evidence of truth, and conformity is not evidence of error. Pointing to persecution as proof carries a likelihood ratio of 1: it moves nothing.</p>
+<h2>How strong the evidence has to be</h2>
+<p>To lift a claim from a prior π₀ to a reporting threshold π*, the evidence has to supply this Bayes factor:</p>
+<div class="math">\mathrm{BF}_{\mathrm{req}} = \frac{\pi^*}{1-\pi^*}\cdot\frac{1-\pi_0}{\pi_0}, \qquad \pi_0 = 0.01,\ \pi^* = 0.95 \;\Rightarrow\; \mathrm{BF}_{\mathrm{req}} = 1881</div>
+<p>That is a high bar, and it can be met: by many independent moderate tests, or a few strong ones. Twenty reports from one lab may count as one.</p>
+<pre class="mermaid">
+stateDiagram-v2
+  [*] --&gt; Lead: passes a basic check
+  Lead --&gt; Candidate: passes one test it could have failed
+  Candidate --&gt; Finding: strong evidence and independent replication
+  Candidate --&gt; Lead: test inconclusive
+  Lead --&gt; Rejected: kill criterion met
+  Candidate --&gt; Rejected: severe test failed
+  Finding --&gt; Candidate: replication fails
+</pre>
+<h2>How to defend an unconventional answer</h2>
+<ul>
+<li>Write down in advance the result that would make you drop it.</li>
+<li>Propose the cheapest test that would convince your critic, and ask them what would.</li>
+<li>Separate what you observed from how you explain it.</li>
+<li>Hold your position against pressure that carries no evidence, and drop it the moment a fair test fails.</li>
+</ul>
+<div class="cta">This page is one idea from the Decomposition Contract, a set of rules for how AI agents work through hard problems. <a href="https://chief-strategist-j.github.io/agent-doc/#/v4/part-10-correct-ideas-that-face-opposition?id=x1-what-history-actually-shows">Read the full section in the contract</a>.</div>
+<nav class="more"><strong>More from this series</strong>
+<a href="thinking-again-is-not-evidence.html">Thinking about it again is not evidence</a>
+<a href="small-errors-large-effects.html">Some problems turn tiny errors into wrong answers</a>
+<a href="three-strong-clues.html">Three strong clues, and it is still probably not true</a>
+<a href="when-the-leader-is-stuck.html">When the leader is stuck too</a>
+<a href="index.html">All five pages</a> · <a href="https://chief-strategist-j.github.io/agent-doc/">The full contract</a></nav>
+<footer>Agent Contracts · Chief</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>document.querySelectorAll('.math').forEach(function(el){katex.render(el.textContent,el,{displayMode:true,throwOnError:false});});</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true,securityLevel:'strict',theme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default')});</script>
+</body>
+</html>

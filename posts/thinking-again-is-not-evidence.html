@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thinking about it again is not evidence · Agent Contracts</title>
+<meta name="description" content="When an agent reads its own earlier conclusion as support, its confidence keeps rising even though nothing new has been learned.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Thinking about it again is not evidence">
+<meta property="og:description" content="When an agent reads its own earlier conclusion as support, its confidence keeps rising even though nothing new has been learned.">
+<meta property="og:url" content="https://chief-strategist-j.github.io/agent-doc/posts/thinking-again-is-not-evidence.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body>
+<main>
+<p class="kicker">Version 2 · Hard problems</p>
+<h1>Thinking about it again is not evidence</h1>
+<p class="lede">When an agent reads its own earlier conclusion as support, its confidence keeps rising even though nothing new has been learned.</p>
+<p>Ask an agent, or a person, to think a problem over several times. On each pass it reads the evidence and also its own conclusion from the pass before. If it treats that conclusion as a little extra support, belief grows on every pass with no new evidence at all.</p>
+<h2>How fast confidence inflates</h2>
+<p>Let L be the log-odds of the leading answer and γ the share of the old conclusion that leaks back in as if it were evidence. Each pass multiplies the log-odds by (1 + γ):</p>
+<div class="math">L_{t+1} = (1+\gamma)\,L_t \;\Longrightarrow\; L_t = (1+\gamma)^t L_0, \qquad p_t = \frac{1}{1+e^{-L_t}} \xrightarrow[t\to\infty]{} 1</div>
+<table><thead><tr><th>Passes</th><th>Belief, starting at 60% with γ = 0.2</th></tr></thead><tbody>
+<tr><td>0</td><td>60%</td></tr>
+<tr><td>10</td><td>about 92%</td></tr>
+<tr><td>20</td><td>above 99.99%</td></tr>
+</tbody></table>
+<p>Nothing was learned. The same evidence was counted again on every pass.</p>
+<pre class="mermaid">
+flowchart LR
+  subgraph Echo[&quot;Echo loop: confidence inflates&quot;]
+    E1[&quot;Evidence&quot;] --&gt; B1[&quot;Belief&quot;]
+    B1 --&gt;|&quot;read back as support&quot;| B1
+  end
+  subgraph Ledger[&quot;Ledger: confidence tracks evidence&quot;]
+    E2[&quot;Evidence items, each written down once&quot;] --&gt; B2[&quot;Belief computed from the items only&quot;]
+    B2 -.-&gt;|&quot;hypothesis, not evidence&quot;| H[&quot;Earlier conclusion&quot;]
+  end
+</pre>
+<h2>The fix is accounting, not willpower</h2>
+<ul>
+<li>Keep an evidence ledger: every item written down once, with where it came from.</li>
+<li>Compute belief from the ledger only. The path you took to the answer is not in it.</li>
+<li>Treat your earlier conclusion as a hypothesis about the evidence, never as part of it.</li>
+<li>If belief went up and the ledger did not change, something counted twice.</li>
+</ul>
+<div class="cta">This page is one idea from the Decomposition Contract, a set of rules for how AI agents work through hard problems. <a href="https://chief-strategist-j.github.io/agent-doc/#/v2/part-04-iterated-reasoning-anchoring-self-confirmation?id=iv1-the-echo-how-confidence-inflates">Read the full section in the contract</a>.</div>
+<nav class="more"><strong>More from this series</strong>
+<a href="small-errors-large-effects.html">Some problems turn tiny errors into wrong answers</a>
+<a href="three-strong-clues.html">Three strong clues, and it is still probably not true</a>
+<a href="when-the-leader-is-stuck.html">When the leader is stuck too</a>
+<a href="opposition-is-not-evidence.html">Being opposed does not make you right, or wrong</a>
+<a href="index.html">All five pages</a> · <a href="https://chief-strategist-j.github.io/agent-doc/">The full contract</a></nav>
+<footer>Agent Contracts · Chief</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>document.querySelectorAll('.math').forEach(function(el){katex.render(el.textContent,el,{displayMode:true,throwOnError:false});});</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true,securityLevel:'strict',theme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default')});</script>
+</body>
+</html>

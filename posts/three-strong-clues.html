@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three strong clues, and it is still probably not true · Agent Contracts</title>
+<meta name="description" content="Evidence pointing toward an answer is not the same as the answer being likely. The prior decides how far the clues have to carry you.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Three strong clues, and it is still probably not true">
+<meta property="og:description" content="Evidence pointing toward an answer is not the same as the answer being likely. The prior decides how far the clues have to carry you.">
+<meta property="og:url" content="https://chief-strategist-j.github.io/agent-doc/posts/three-strong-clues.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body>
+<main>
+<p class="kicker">Version 4 · Information and inference</p>
+<h1>Three strong clues, and it is still probably not true</h1>
+<p class="lede">Evidence pointing toward an answer is not the same as the answer being likely. The prior decides how far the clues have to carry you.</p>
+<p>Bayes&#x27; rule is clearest in odds: posterior odds are prior odds times the likelihood ratio of the evidence. In logarithms, belief becomes a running sum, which is how the contract keeps it.</p>
+<div class="math">\operatorname{logit} P(H \mid e) = \operatorname{logit} P(H) + \ln \Lambda(e), \qquad \Lambda(e) = \frac{P(e \mid H)}{P(e \mid \neg H)}</div>
+<p>Turing and Good, breaking Enigma traffic at Bletchley Park, measured this in decibans: ten times the base-10 log of the likelihood ratio, about the smallest change in belief a person notices.</p>
+<h2>A worked example</h2>
+<table><thead><tr><th>Item</th><th>Likelihood ratio</th><th>Weight</th></tr></thead><tbody>
+<tr><td>Prior: a fault hypothesis at 1%</td><td></td><td>−20.0 dB</td></tr>
+<tr><td>Log line 1</td><td>5</td><td>+7.0 dB</td></tr>
+<tr><td>Log line 2</td><td>4</td><td>+6.0 dB</td></tr>
+<tr><td>Log line 3</td><td>3</td><td>+4.8 dB</td></tr>
+<tr><td>Total</td><td></td><td>−2.2 dB, about 38%</td></tr>
+</tbody></table>
+<p>Three clues, each pointing the same way, still leave the hypothesis less likely than not, because it started at 1%. Saying &quot;the evidence points to H&quot; here confuses the direction of the evidence with the state of belief.</p>
+<pre class="mermaid">
+flowchart LR
+  P[&quot;Prior from a reference class&quot;] --&gt; L[&quot;Ledger of log-odds&quot;]
+  E[&quot;New evidence item, with its source&quot;] --&gt; D{&quot;Shares a source with items already counted?&quot;}
+  D -- no --&gt; W[&quot;Add its full weight&quot;]
+  D -- yes --&gt; C[&quot;Add only what it adds beyond the group&quot;]
+  W --&gt; L
+  C --&gt; L
+  L --&gt; S{&quot;Decision the same across the plausible priors?&quot;}
+  S -- yes --&gt; R[&quot;Report the belief with its interval&quot;]
+  S -- no --&gt; A[&quot;Get the most diagnostic next item&quot;]
+  A --&gt; E
+</pre>
+<h2>What to do</h2>
+<ul>
+<li>Start from a base rate, not from how convincing the story feels.</li>
+<li>Add evidence as weights, and count correlated clues once.</li>
+<li>Report where belief stands, not only which way it moved.</li>
+<li>Pick the next test by how much it is expected to separate the answers.</li>
+</ul>
+<div class="cta">This page is one idea from the Decomposition Contract, a set of rules for how AI agents work through hard problems. <a href="https://chief-strategist-j.github.io/agent-doc/#/v4/part-05-inference-from-evidence?id=v1-belief-in-log-odds-the-evidence-ledger">Read the full section in the contract</a>.</div>
+<nav class="more"><strong>More from this series</strong>
+<a href="thinking-again-is-not-evidence.html">Thinking about it again is not evidence</a>
+<a href="small-errors-large-effects.html">Some problems turn tiny errors into wrong answers</a>
+<a href="when-the-leader-is-stuck.html">When the leader is stuck too</a>
+<a href="opposition-is-not-evidence.html">Being opposed does not make you right, or wrong</a>
+<a href="index.html">All five pages</a> · <a href="https://chief-strategist-j.github.io/agent-doc/">The full contract</a></nav>
+<footer>Agent Contracts · Chief</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>document.querySelectorAll('.math').forEach(function(el){katex.render(el.textContent,el,{displayMode:true,throwOnError:false});});</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true,securityLevel:'strict',theme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default')});</script>
+</body>
+</html>

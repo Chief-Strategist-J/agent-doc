@@ -2,6 +2,16 @@
 
 One idea per line, each with a link straight to its section. They follow the contract in order, so they work as a series, one post at a time.
 
+## Five pages to start with
+
+Each of these has its own page with the key idea, an equation and a diagram.
+
+- [Thinking about it again is not evidence](https://chief-strategist-j.github.io/agent-doc/posts/thinking-again-is-not-evidence.html)
+- [Some problems turn tiny errors into wrong answers](https://chief-strategist-j.github.io/agent-doc/posts/small-errors-large-effects.html)
+- [Three strong clues, and it is still probably not true](https://chief-strategist-j.github.io/agent-doc/posts/three-strong-clues.html)
+- [When the leader is stuck too](https://chief-strategist-j.github.io/agent-doc/posts/when-the-leader-is-stuck.html)
+- [Being opposed does not make you right, or wrong](https://chief-strategist-j.github.io/agent-doc/posts/opposition-is-not-evidence.html)
+
 ## Version 1 · Decomposition
 
 1. **The problem as an object**: https://chief-strategist-j.github.io/agent-doc/#/v1/01-foundations-and-definitions?id=i1-the-problem-as-an-object

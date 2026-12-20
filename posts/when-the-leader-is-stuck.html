@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the leader is stuck too · Agent Contracts</title>
+<meta name="description" content="Adding more generalists to a stuck team usually returns the same blank. First find out what kind of stuck it is, then choose the move.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="When the leader is stuck too">
+<meta property="og:description" content="Adding more generalists to a stuck team usually returns the same blank. First find out what kind of stuck it is, then choose the move.">
+<meta property="og:url" content="https://chief-strategist-j.github.io/agent-doc/posts/when-the-leader-is-stuck.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body>
+<main>
+<p class="kicker">Version 4 · Expertise and teams</p>
+<h1>When the leader is stuck too</h1>
+<p class="lede">Adding more generalists to a stuck team usually returns the same blank. First find out what kind of stuck it is, then choose the move.</p>
+<p>The usual rule sends a stuck worker&#x27;s problem up to its leader. That fails when the leader is stuck as well: it cannot re-plan what it does not understand, and more agents with the same knowledge return the same answer. So the contract measures stuck as a state of the whole team, every round.</p>
+<div class="math">\Delta_t = \max\Big(\max_h |p_t(h) - p_{t-1}(h)|,\ \kappa_t - \kappa_{t-1}\Big), \qquad \mathrm{stuck}_t = \mathbb{1}\big[\Delta_s &lt; \varepsilon\ \forall s \in (t-w, t]\big] \vee \mathrm{repeat}_t \vee \mathrm{osc}_t</div>
+<p>In words: the team is stuck when no answer&#x27;s probability and no plan&#x27;s progress has moved for several rounds, when it repeats an earlier plan, or when its leading answer keeps flipping.</p>
+<h2>Diagnose before you treat</h2>
+<pre class="mermaid">
+flowchart TD
+  S[&quot;Team declared stuck&quot;] --&gt; G{&quot;Is the goal clear and consistent?&quot;}
+  G -- no --&gt; GS[&quot;Goal-stuck: go back to the requester&quot;]
+  G -- yes --&gt; A{&quot;Options clear but the rights are missing?&quot;}
+  A -- yes --&gt; AS[&quot;Authority-stuck: send to whoever holds the rights&quot;]
+  A -- no --&gt; O{&quot;Leading answer flipping?&quot;}
+  O -- yes --&gt; OS[&quot;Run one test that separates the answers&quot;]
+  O -- no --&gt; V{&quot;Is there a question worth its cost to ask?&quot;}
+  V -- yes --&gt; IS[&quot;Information-stuck: go and get it&quot;]
+  V -- no --&gt; E{&quot;Evidence in hand but no model fits?&quot;}
+  E -- yes --&gt; NS[&quot;Inference-stuck: try a new model or view&quot;]
+  E -- no --&gt; XS[&quot;Expertise-stuck: bring in an expert&quot;]
+</pre>
+<p>Expertise-stuck has a clear signature: every proposal fails in the same way, and the team cannot even say what it would need to know. That is the moment a specialist adds the most, and it is the moment a leader is least likely to see it.</p>
+<ul>
+<li>Write the diagnosis, with its evidence, before making a move.</li>
+<li>&quot;Same plan, more budget&quot; is not a move.</li>
+<li>Match the first move to the kind of stuck, and give each attempt its own budget.</li>
+<li>When an attempt fails, climb to the next rung instead of repeating it.</li>
+</ul>
+<div class="cta">This page is one idea from the Decomposition Contract, a set of rules for how AI agents work through hard problems. <a href="https://chief-strategist-j.github.io/agent-doc/#/v4/part-09-leaders-stuck-teams-and-crowds?id=ix1-from-a-stuck-agent-to-a-stuck-team">Read the full section in the contract</a>.</div>
+<nav class="more"><strong>More from this series</strong>
+<a href="thinking-again-is-not-evidence.html">Thinking about it again is not evidence</a>
+<a href="small-errors-large-effects.html">Some problems turn tiny errors into wrong answers</a>
+<a href="three-strong-clues.html">Three strong clues, and it is still probably not true</a>
+<a href="opposition-is-not-evidence.html">Being opposed does not make you right, or wrong</a>
+<a href="index.html">All five pages</a> · <a href="https://chief-strategist-j.github.io/agent-doc/">The full contract</a></nav>
+<footer>Agent Contracts · Chief</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>document.querySelectorAll('.math').forEach(function(el){katex.render(el.textContent,el,{displayMode:true,throwOnError:false});});</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true,securityLevel:'strict',theme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default')});</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Some problems turn tiny errors into wrong answers · Agent Contracts</title>
+<meta name="description" content="A careful method cannot rescue a problem that magnifies every small error. The agent has to measure that, and say so.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Some problems turn tiny errors into wrong answers">
+<meta property="og:description" content="A careful method cannot rescue a problem that magnifies every small error. The agent has to measure that, and say so.">
+<meta property="og:url" content="https://chief-strategist-j.github.io/agent-doc/posts/small-errors-large-effects.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body>
+<main>
+<p class="kicker">Version 2 · Hard problems</p>
+<h1>Some problems turn tiny errors into wrong answers</h1>
+<p class="lede">A careful method cannot rescue a problem that magnifies every small error. The agent has to measure that, and say so.</p>
+<p>A step is sensitive when a small relative change in its input makes a large relative change in its output. The condition number κ is the factor by which the step multiplies relative error.</p>
+<div class="math">\kappa_f(x) = \left|\frac{x\,f&#x27;(x)}{f(x)}\right|, \qquad \frac{|\Delta y|}{|y|} \approx \kappa_f(x)\,\frac{|\Delta x|}{|x|}</div>
+<h2>A small example</h2>
+<p>Take f(x) = x − 1 at x = 1.000001. The condition number is |x / (x − 1)|, about 1,000,001. An input that is off by one part in a million gives an output that is off by about 100%. Roughly log₁₀ κ decimal digits are lost, here about six.</p>
+<pre class="mermaid">
+flowchart LR
+  IN[&quot;Input error: 1 in a million&quot;] --&gt; STEP{&quot;Step with condition number about one million&quot;}
+  STEP --&gt; OUT[&quot;Output error: about 100%&quot;]
+  OUT --&gt; Q{&quot;Is the condition number large?&quot;}
+  Q -- yes --&gt; R1[&quot;Reformulate the problem, or report the answer with its real uncertainty&quot;]
+  Q -- no --&gt; R2[&quot;Report the answer&quot;]
+</pre>
+<h2>Problem versus method</h2>
+<p>Conditioning belongs to the problem. Stability belongs to the method. A stable method on an ill-conditioned problem still gives an unreliable answer, because every correct computation inherits the sensitivity from the problem itself.</p>
+<ul>
+<li>Estimate how sensitive each critical step is before trusting its output.</li>
+<li>When sensitivity is high, change the representation if you can, for example avoid subtracting nearly equal numbers.</li>
+<li>When you cannot, report the answer with the digits you can trust, not the digits the computer printed.</li>
+</ul>
+<div class="cta">This page is one idea from the Decomposition Contract, a set of rules for how AI agents work through hard problems. <a href="https://chief-strategist-j.github.io/agent-doc/#/v2/part-07-butterfly-effects-sensitivity-cascades?id=vii1-sensitivity-and-conditioning">Read the full section in the contract</a>.</div>
+<nav class="more"><strong>More from this series</strong>
+<a href="thinking-again-is-not-evidence.html">Thinking about it again is not evidence</a>
+<a href="three-strong-clues.html">Three strong clues, and it is still probably not true</a>
+<a href="when-the-leader-is-stuck.html">When the leader is stuck too</a>
+<a href="opposition-is-not-evidence.html">Being opposed does not make you right, or wrong</a>
+<a href="index.html">All five pages</a> · <a href="https://chief-strategist-j.github.io/agent-doc/">The full contract</a></nav>
+<footer>Agent Contracts · Chief</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>document.querySelectorAll('.math').forEach(function(el){katex.render(el.textContent,el,{displayMode:true,throwOnError:false});});</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true,securityLevel:'strict',theme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default')});</script>
+</body>
+</html>
