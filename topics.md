@@ -68,7 +68,7 @@ One idea per line, each with a link straight to its section. They follow the con
 56. **Covering every niche**: https://chief-strategist-j.github.io/agent-doc/#/v3/part-10-mathematics?id=ma36-covering-every-niche
 57. **Found or made**: https://chief-strategist-j.github.io/agent-doc/#/v3/part-11-philosophy-and-metaphysics?id=ph31-found-or-made
 58. **Design without a designer**: https://chief-strategist-j.github.io/agent-doc/#/v3/part-11-philosophy-and-metaphysics?id=ph36-design-without-a-designer
-59. **The candidate's life**: https://chief-strategist-j.github.io/agent-doc/#/v3/part-12-invariants?id=xii2-the-candidates-life
+59. **The candidate's life**: https://chief-strategist-j.github.io/agent-doc/#/v3/part-12-invariants?id=xii2-the-candidate39s-life
 60. **The evaluator**: https://chief-strategist-j.github.io/agent-doc/#/v3/part-13-edge-cases?id=xiii1-the-evaluator
 61. **The ranked list**: https://chief-strategist-j.github.io/agent-doc/#/v3/part-14-blind-spots?id=xiv2-the-ranked-list
 62. **Approach portfolio**: https://chief-strategist-j.github.io/agent-doc/#/v3/part-15-yaml-specs-and-pseudocode?id=xv2-approach-portfolio
@@ -96,7 +96,7 @@ One idea per line, each with a link straight to its section. They follow the con
 81. **When many agents form a crowd**: https://chief-strategist-j.github.io/agent-doc/#/v4/part-09-leaders-stuck-teams-and-crowds?id=ix5-when-many-agents-form-a-crowd
 82. **What history actually shows**: https://chief-strategist-j.github.io/agent-doc/#/v4/part-10-correct-ideas-that-face-opposition?id=x1-what-history-actually-shows
 83. **How an agent system becomes the crowd**: https://chief-strategist-j.github.io/agent-doc/#/v4/part-10-correct-ideas-that-face-opposition?id=x6-how-an-agent-system-becomes-the-crowd
-84. **The defender's position**: https://chief-strategist-j.github.io/agent-doc/#/v4/part-11-defending-an-unconventional-answer?id=xi1-the-defenders-position
+84. **The defender's position**: https://chief-strategist-j.github.io/agent-doc/#/v4/part-11-defending-an-unconventional-answer?id=xi1-the-defender39s-position
 85. **Staged credibility**: https://chief-strategist-j.github.io/agent-doc/#/v4/part-11-defending-an-unconventional-answer?id=xi5-staged-credibility
 86. **Settling a dispute and reporting dissent**: https://chief-strategist-j.github.io/agent-doc/#/v4/part-11-defending-an-unconventional-answer?id=xi10-settling-a-dispute-and-reporting-dissent
 87. **Value of information is not additive**: https://chief-strategist-j.github.io/agent-doc/#/v4/part-12-mathematics?id=ma41-value-of-information-is-not-additive
