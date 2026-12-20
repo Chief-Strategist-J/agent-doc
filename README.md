@@ -21,3 +21,5 @@ flowchart LR
 ```
 
 Use the menu on the left to move between versions and parts, and the search box to find a rule by its id, such as `DC-67` or `DC4-INV-05`.
+
+New here? [100 topics to share](topics.md) picks one idea from each part, with a link straight to it.

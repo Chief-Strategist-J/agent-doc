@@ -1,4 +1,5 @@
 - [Home](/)
+- [100 topics to share](/topics.md)
 - [Version 1 · Decomposition](/v1/)
   - [Overview](/v1/00-decomposition-contract.md)
   - [I · Foundations and definitions](/v1/01-foundations-and-definitions.md)
